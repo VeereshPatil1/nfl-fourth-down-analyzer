@@ -17,4 +17,7 @@ pbp = pbp[COLUMNS]
 fourth = pbp[pbp['down'] == 4.0]
 fourth = fourth[fourth["play_type"].isin(["run", "pass", "punt", "field_goal"])]
 fourth["decision"] = fourth["play_type"].map(DECISIONS)
+# Fake punts/FGs and botched snaps: the coach actually chose to kick, so exclude them
+is_fake = (fourth["decision"] == "go_for_it") & fourth["desc"].str.contains("Punt formation|Field Goal formation", case=False, na=False)
+fourth = fourth[~is_fake]
 print(fourth["decision"].value_counts())
