@@ -1,4 +1,5 @@
 import nflreadpy as nfl
+import numpy as np
 
 SEASONS = list(range(2021, 2026))
 COLUMNS = [
@@ -21,3 +22,6 @@ fourth["decision"] = fourth["play_type"].map(DECISIONS)
 is_fake = (fourth["decision"] == "go_for_it") & fourth["desc"].str.contains("Punt formation|Field Goal formation", case=False, na=False)
 fourth = fourth[~is_fake]
 print(fourth["decision"].value_counts())
+fourth["coach"] = np.where(fourth["posteam"] == fourth["home_team"], fourth["home_coach"], fourth["away_coach"])
+print(fourth[["posteam", "home_team", "home_coach", "away_coach", "coach"]].head())
+print(fourth["coach"].nunique())
